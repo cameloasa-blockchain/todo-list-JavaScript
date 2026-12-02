@@ -20,7 +20,7 @@ A responsive Todo List application built with HTML, CSS and vanilla JavaScript.
 
 ## Project Structure
 
-´´´text
+```text
 todo-list/
 ├── index.html
 ├── css/
@@ -29,7 +29,7 @@ todo-list/
 │   └── app.js
 ├── images/
 └── README.md
-´´´text
+```text
 
 ## Live Demo
 
