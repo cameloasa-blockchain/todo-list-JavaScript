@@ -1,5 +1,8 @@
-/*CSS Reset & Base - box-sizing, margin, font,  base colors*/
-/* CSS Reset */
+
+/* =========================================
+CSS Reset
+========================================= */
+
 *,
 *::before,
 *::after {
@@ -11,15 +14,19 @@
     padding: 0;
 }
 
-/*Design Tokens - custom properties colors, spacing and border-radius*/
-/* Design Tokens */
+/* =========================================
+Design Tokens
+========================================= */
+
 :root {
+    /* Colors */
     --color-background: #171923;
     --color-surface: #242938;
     --color-text: #f4f4f5;
     --color-muted: #a1a1aa;
     --color-accent: #a78bfa;
     --color-danger: #f87171;
+    --color-overlay: rgba(23, 25, 35, 0.65);
 
     /* Spacing */
     --spacing-xs: 0.5rem;
@@ -34,26 +41,47 @@
     --radius-md: 0.75rem;
     --radius-lg: 1rem;
     --radius-xl: 1.5rem;
+
+    /* Font Sizes */
+    --font-size-sm: 0.9rem;
+    --font-size-base: 1rem;
+    --font-size-lg: 1.5rem;
+    --font-size-xl: 2rem;
 }
 
-/* Base Styles */
+/* =========================================
+Base Styles & Page Layout
+========================================= */
+
 body {
     min-height: 100vh;
-    font-family: Arial, sans-serif;
-    background-color: var(--color-background);
-    color: var(--color-text);
-}
-
-/*Page Layout – background, header and aplication */
-/* Page Layout */
-body {
     display: flex;
     flex-direction: column;
+    font-family: Arial, sans-serif;
+    color: var(--color-text);
+
+    /* Background image with dark overlay */
+    background-image:
+        linear-gradient(var(--color-overlay), var(--color-overlay)),
+        url('../images/background-image.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
 }
 
 .site-header {
     text-align: center;
     padding: var(--spacing-xl) var(--spacing-md);
+}
+
+.site-header h1 {
+    font-size: var(--font-size-xl);
+    margin-bottom: var(--spacing-md);
+}
+
+.site-header p {
+    font-size: var(--font-size-base);
 }
 
 .app-container {
@@ -63,7 +91,155 @@ body {
     align-items: center;
     padding: var(--spacing-md);
 }
-/*To-do Card – title*/
-/*Form Controls – input and buttons.*/
-/*Filter & Task List – search*/
-/*Responsive Design – tablet and mobile*/
+
+/* =========================================
+Todo Card
+========================================= */
+
+.todo-card {
+    width: 100%;
+    max-width: 40rem;
+    padding: var(--spacing-xl);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+}
+
+.todo-card h2 {
+    font-size: var(--font-size-lg);
+    color: var(--color-text);
+    padding-bottom: var(--spacing-md);
+}
+
+/* =========================================
+Form Controls
+========================================= */
+
+#task-form {
+    width: 100%;
+    margin-bottom: var(--spacing-lg);
+}
+
+#task-form label,
+.filter-container label {
+    display: block;
+    margin-bottom: var(--spacing-xs);
+    color: var(--color-muted);
+    font-size: var(--font-size-sm);
+}
+
+.form-controls {
+    display: flex;
+    gap: var(--spacing-sm);
+    align-items: center;
+}
+
+/* Input Fields */
+
+#task-input,
+#task-filter {
+    width: 100%;
+    padding: var(--spacing-md);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-size: var(--font-size-base);
+}
+
+#task-input {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Buttons */
+
+#submit-btn,
+#cancel-btn,
+.clear-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-md);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: var(--font-size-base);
+}
+
+#submit-btn {
+    background-color: var(--color-accent);
+    color: var(--color-background);
+}
+
+#cancel-btn {
+    background-color: var(--color-muted);
+    color: var(--color-background);
+}
+
+/* Keep Cancel hidden until edit mode */
+
+#cancel-btn[hidden] {
+    display: none;
+}
+
+/* Clear All Button */
+
+.clear-btn {
+    background-color: var(--color-danger);
+    color: var(--color-background);
+}
+
+/* Button Hover Effects */
+
+#submit-btn:hover,
+#cancel-btn:hover,
+.clear-btn:hover {
+    opacity: 0.85;
+}
+
+/* =========================================
+Filter & Task List
+========================================= */
+
+/* Filter */
+
+.filter-container {
+    margin-bottom: var(--spacing-lg);
+}
+
+/* Task List */
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+    list-style: none;
+    margin-bottom: var(--spacing-lg);
+}
+
+/* =========================================
+Responsive Design
+========================================= */
+
+@media (max-width: 40rem) {
+    .todo-card {
+        padding: var(--spacing-md);
+    }
+
+    .form-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #task-input,
+    #submit-btn,
+    #cancel-btn,
+    .clear-btn {
+        width: 100%;
+    }
+
+    .site-header h1 {
+        font-size: var(--font-size-lg);
+    }
+}
