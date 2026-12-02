@@ -66,8 +66,29 @@
             </form>
 
             <!-- Task filter will go here -->
+            <div class="filter-container">
+                <label for="task-filter"></label>
+                <input 
+                    type="search"
+                    id="task-filter"
+                    placeholder="Search your tasks"
+                    autocomplete="off"
+                    >
+            </div>
 
             <!-- Task list will go here -->
+            <ul id="task-list" class="task-list">
+                <!-- Tasks will be rendered dynamically with JavaScript -->
+            </ul>
+
+            <!-- Clear all tasks -->
+            <button
+                type="button"
+                id="clear-tasks"
+                class="clear-btn">
+                <ion-icon name = "trash-outline"></ion-icon>
+                Clear all
+            </button>
 
         </section>
 
