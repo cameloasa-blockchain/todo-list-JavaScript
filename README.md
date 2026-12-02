@@ -33,4 +33,4 @@ todo-list/
 
 ## Live Demo
 
-Coming soon...
+https://cameloasa-blockchain.github.io/todo-list-JavaScript/
