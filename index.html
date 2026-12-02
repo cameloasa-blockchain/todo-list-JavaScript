@@ -49,22 +49,25 @@
                         placeholder="Enter a task"
                         autocomplete="off">
                     
+                    <!--Add/Edit button-->
                     <button
                         type="submit"
-                        id="submit-btn"
+                        id="submit-btn">
                         <ion-icon name="add-circle-outline"></ion-icon>
-                        > Add task
+                        Add task
                     </button>
+                    <!--Cancel button-->
                     <button
                         type="button"
-                        id="cancel-btn">
+                        id="cancel-btn"
+                        hidden>
                         Cancel
                     </button>
 
                 </div>
 
             </form>
-
+            
             <!-- Task filter will go here -->
             <div class="filter-container">
                 <label for="task-filter"></label>
@@ -82,6 +85,7 @@
             </ul>
 
             <!-- Clear all tasks -->
+            <!--Clear button-->
             <button
                 type="button"
                 id="clear-tasks"
