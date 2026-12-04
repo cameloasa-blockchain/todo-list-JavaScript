@@ -3,6 +3,10 @@ const form = document.querySelector('#task-form');
 const taskInput = document.querySelector('#task-input');
 const taskFilter = document.querySelector('#task-filter');
 const todoList = document.querySelector('#task-list');
+const submitBtnText = document.querySelector('#submit-btn-text');
+const cancelBtn = document.querySelector('#cancel-btn');
+
+let editTask = null;
 
 // Initialize app
 function initApp() {}
@@ -138,7 +142,16 @@ function handleClick(e){
         completeBtn.parentElement.parentElement.classList.toggle('completed')
     }
     else if(editBtn){
-        console.log('Edit btn clicked')
+        
+        editTask = editBtn.parentElement.parentElement;
+
+        taskInput.value = editTask.firstElementChild.textContent;
+
+        editTask.classList.remove('completed');
+
+        submitBtnText.textContent = 'Update task';
+        cancelBtn.hidden = false;
+        
     }else if
         (deleteBtn){
             console.log('Delete btn clicked')
