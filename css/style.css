@@ -20,12 +20,14 @@ Design Tokens
 
 :root {
     /* Colors */
+    
     --color-background: #171923;
     --color-surface: #242938;
     --color-text: #f4f4f5;
     --color-muted: #a1a1aa;
-    --color-accent: #a78bfa;
-    --color-danger: #f87171;
+    --color-accent: #8d6af7;
+    --color-danger: #f43d3d;
+    --color-success: #1de469;
     --color-overlay: rgba(23, 25, 35, 0.65);
 
     /* Spacing */
@@ -93,7 +95,7 @@ body {
 }
 
 /* =========================================
-Todo Card
+To-do Card
 ========================================= */
 
 .todo-card {
@@ -194,8 +196,55 @@ Form Controls
 
 #submit-btn:hover,
 #cancel-btn:hover,
-.clear-btn:hover {
+.clear-btn:hover,
+.task-actions button:hover  {
     opacity: 0.85;
+}
+
+/* task-list */
+#task-list li{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* task-actions*/
+.task-actions{
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm)
+}
+
+.task-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--spacing-sm);
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.btn-complete{
+    background-color: var(--color-success);
+}
+
+.btn-edit {
+    background-color: var(--color-accent);
+    
+}
+
+.btn-delete {
+    background-color: var(--color-danger)
+}
+ion-icon {
+    padding: 0;
+    margin: 0;
+}
+
+.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
 }
 
 /* =========================================
